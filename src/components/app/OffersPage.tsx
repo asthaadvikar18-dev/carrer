@@ -1,0 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
+import { Loading,PageHeader,StatusBadge,EmptyState } from "./ui";
+export function OffersPage(){const offers=useQuery({queryKey:['company-offers'],queryFn:api.companyOffers});return <><PageHeader title="Issued offers" description="Track student responses to every offer your company has issued."/>{offers.isPending?<Loading/>:!offers.data?.items.length?<EmptyState title="No offers issued yet"/>:<div className="space-y-3">{offers.data.items.map(o=><div key={o.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-card p-5"><div><p className="font-medium">{o.student_name}</p><p className="text-sm text-muted-foreground">{o.job_title} · ₹{o.ctc_lpa} LPA · {o.issued_at}</p></div><StatusBadge status={o.status}/></div>)}</div>}</>;}

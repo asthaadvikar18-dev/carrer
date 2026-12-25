@@ -1,0 +1,7 @@
+import { createFileRoute,Link } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/lib/api";
+import { pageHead } from "@/lib/head";
+import { PageHeader,StatCard } from "@/components/app/ui";
+export const Route=createFileRoute('/admin/')({head:()=>pageHead('Platform Overview','Manage institutions and company authenticity.'),component:Page});
+function Page(){const users=useQuery({queryKey:['users'],queryFn:api.users});const verifications=useQuery({queryKey:['verifications','all'],queryFn:()=>api.verifications(['tpo','company'])});return <><PageHeader title="Platform overview" description="Keep the platform trusted through separate verification workflows."/><div className="grid gap-4 sm:grid-cols-3"><StatCard label="Users" value={users.data?.total??'–'}/><StatCard label="Pending verifications" value={verifications.data?.items.filter(v=>v.status==='pending').length??'–'}/><StatCard label="Active companies" value={users.data?.items.filter(u=>u.role==='company'&&u.status==='active').length??'–'}/></div><div className="mt-8 grid gap-5 sm:grid-cols-2"><Link to="/admin/verifications" className="rounded-lg border bg-card p-6"><h2 className="text-xl">Review verification queues</h2><p className="mt-2 text-muted-foreground">Company authenticity and TPO institution proof.</p></Link><Link to="/admin/audit" className="rounded-lg border bg-card p-6"><h2 className="text-xl">Audit activity</h2><p className="mt-2 text-muted-foreground">Trace approval decisions and account changes.</p></Link></div></>;}
